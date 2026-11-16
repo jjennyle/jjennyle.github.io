@@ -263,6 +263,26 @@
   gap: 8px;
 }
 
+/* A highlighted list, e.g. problems with the current system */
+.cs-box {
+  max-width: 760px;
+  margin-top: 28px;
+  padding: 24px 28px;
+  border-radius: var(--radius-lg);
+  background: var(--p-panel);
+  color: var(--p-ink);
+}
+.cs-box h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+.cs-box ul {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+}
+
 .cs-section--placeholder {
   opacity: 0.85;
 }

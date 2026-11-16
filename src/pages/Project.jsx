@@ -165,6 +165,16 @@ function Section({ section }) {
       )}
       {!split && section.quote && <Quote quote={section.quote} />}
       {section.compare && <Compare compare={section.compare} />}
+      {section.box && (
+        <div className="cs-box">
+          <h3>{section.box.title}</h3>
+          <ul>
+            {section.box.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      )}
       {section.cards && (
         <div
           className={`cs-cards ${section.cards.some((c) => c.image) ? "cs-cards--images" : ""} ${

@@ -12,6 +12,7 @@
    - fixes:   [{ problem, fix, images }]   challenge -> design move pairs
               (problemLabel / fixLabel change the small labels)
    - compare: { beforeLabel, before: [], afterLabel, after: [] }
+   - box:     { title, items: [] }   a highlighted list
    - todo:    note about missing content, only shown on the local dev server
    - placeholder: true   a whole section that is still missing (dev server only)
 
@@ -34,6 +35,7 @@ export const projects = [
     contribution: {
       me: [
         "Coordinated the team as project lead",
+        "Scrum master",
         "Led the design process",
         "Designed the UI and built parts of the front-end",
       ],
@@ -51,7 +53,7 @@ export const projects = [
     question:
       "How can we use AI to make planning outdoor activities simpler, by bringing activity ideas and weather information together in one place?",
     facts: [
-      { label: "Target users", value: "Young adults (25 to 40), with or without kids, looking for things to do alone or with family and friends" },
+      { label: "Target users", value: "Young adults with or without kids, looking for things to do outside alone or with family and friends" },
       { label: "Team", value: "Two designers and four developers" },
       { label: "My role", value: "Project Lead & Interaction Designer" },
     ],
@@ -391,7 +393,7 @@ export const projects = [
           {
             icon: "layers",
             title: "Scattered information",
-            text: "Clean-ups were only announced on social media, so people who do not use it missed out.",
+            text: "Clean-ups were only announced on social media, excluding people who are not on these platforms.",
           },
           {
             icon: "login",
@@ -401,7 +403,7 @@ export const projects = [
           {
             icon: "message",
             title: "Difficult language",
-            text: "The wording was hard to understand, and getting started took too long.",
+            text: "The language was hard to understand, which made it harder to get started.",
           },
           {
             icon: "chart",
@@ -427,7 +429,7 @@ export const projects = [
           {
             title: "User reviews",
             illustration: "impact",
-            text: "People wanted to hear what difference their work had made.",
+            text: "People wanted to hear about their results.",
           },
         ],
         images: {
@@ -442,13 +444,13 @@ export const projects = [
         eyebrow: "Design process",
         title: "From insight to concept",
         text: [
-          "The home screen went through several versions, from a grey wireframe to a high-fidelity design in Figma. Along the way we added busken's colours and logo, and made new and upcoming clean-ups the first thing users see.",
+          "The home screen went through several versions, from a grey wireframe to a high-fidelity design in Figma.",
         ],
         images: {
           kind: "screen",
           items: [
             { src: "busken-process-wireframe", caption: "Wireframe" },
-            { src: "busken-process-first", caption: "First version" },
+            { src: "busken-process-first", caption: "First version: exploring colours" },
             { src: "busken-process-hifi", caption: "Testing components" },
           ],
         },
@@ -458,12 +460,12 @@ export const projects = [
         title: "One place for clean-ups, sign-up and reuse",
         problemLabel: "What we learned",
         text: [
-          "We tested several design proposals before we chose a direction. Each decision below answers something we learned from users.",
+          "We tested several design proposals before we chose a direction, where each decision answers the users' needs.",
         ],
         fixes: [
           {
-            problem: "Information about events was spread across several platforms, and the language was hard to follow.",
-            fix: "Events, sign-up and practical information in one app, written in clear and simple language.",
+            problem: "Information about events was spread across several platforms, and the language was hard to understand.",
+            fix: "Events, registration and practical information in one app, written in clear and simple language.",
             images: ["busken-home", "busken-events"],
           },
           {
@@ -478,7 +480,7 @@ export const projects = [
           },
           {
             problem: "Some people would rather be asked than sign up themselves.",
-            fix: "Invitations by SMS and email, for people who do not use the app often.",
+            fix: "Invitations by SMS and email, for people who are not active on the app.",
             images: ["busken-notifications", "busken-sms"],
           },
         ],
@@ -487,7 +489,6 @@ export const projects = [
         eyebrow: "Testing & iteration",
         title: "Feedback from three users",
         text: ["I ran guerrilla tests of the prototype with three users."],
-        todo: "Did the feedback lead to changes in the prototype? If so, describe them here. If not, say they are ideas for the next version.",
         cards: [
           {
             title: "Add friends",
@@ -499,7 +500,7 @@ export const projects = [
           },
           {
             title: "Pick the district automatically",
-            text: "When creating a clean-up, users wanted the app to choose the district from the address. People do not always know which district a place belongs to.",
+            text: "When creating a clean-up, users wanted the app to choose the district from the address. People do not always know which district the address belongs to.",
           },
         ],
       },
@@ -507,7 +508,7 @@ export const projects = [
         eyebrow: "Outcome",
         title: "A working version of the app",
         text: [
-          "I used Claude to build and test a working version of busken based on the final design, so people can click through the app and try it for real.",
+          "I used Claude to build and test a working version of busken that included adding friends, sending messages and automatic district selection.",
         ],
         images: {
           kind: "screen",
@@ -528,7 +529,7 @@ export const projects = [
         title: "The first idea is not always the right one",
         text: [
           "UXCUP taught me that the first idea is not always the right one. By staying with the problem, we found new directions and ended up with a solution that covered more of the needs we had found.",
-          "The project let me challenge myself as a designer and see what it is like to work on a real problem.",
+          "The project let me challenge myself as a designer and experience what it is like to work on a real problem.",
         ],
       },
     ],
@@ -553,21 +554,27 @@ export const projects = [
     badge: "Work in progress",
     headline: "Booking guidance at IT-help, for users and staff",
     intro:
-      "Avtalesystem is a booking system for IT-help at the University of Oslo. It makes guidance sessions easier to plan and follow up, both for people who book on their own and for IT staff who book on behalf of others.",
+      "Avtalesystem is a booking system for IT-help at the University of Oslo. It makes guidance sessions easier to plan and follow up, both for users who book on their own and for IT staff who book on their behalf.",
     question: "How can we make booking guidance sessions easier for both users and IT staff?",
     facts: [
-      { label: "Target users", value: "People who need guidance from IT-help, and the IT-help and local IT staff who book on their behalf" },
+      { label: "Target users", value: "Users who need guidance from the IT department, and IT staff who book on their behalf" },
       { label: "Team", value: "Four designers" },
       { label: "My role", value: "Interaction Designer" },
     ],
     sections: [
       {
         eyebrow: "The problem",
-        title: "A booking service that does not fit the work",
-        text: [
-          "The department uses an existing booking service that does not fit how IT support works. Staff and local IT need to book sessions on behalf of users, while users should still be able to see and cancel their own bookings.",
-          "A booking also needs to be linked to a ticket, so it can be followed up as part of the case it belongs to.",
-        ],
+        title: "An existing booking system that does not meet the criteria",
+        text: ["The department uses an existing booking system that does not fit different user flows."],
+        box: {
+          title: "What does not work today",
+          items: [
+            "Users cannot cancel their own appointments.",
+            "A ticket number cannot be linked to a guidance session.",
+            "The schedule is unorganised and hard to get an overview of.",
+            "Staff and local IT need to book sessions on behalf of users, while users should still be able to see and cancel their own bookings.",
+          ],
+        },
       },
       {
         eyebrow: "Research & insights",
