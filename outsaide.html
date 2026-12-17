@@ -19,6 +19,7 @@ a{color:#32404F}a:hover{color:#2F5BD3}
 @keyframes oa-sky{0%,100%{background-position:50% 0%}50%{background-position:50% 100%}}
 @media (prefers-reduced-motion: reduce){.oa-anim{animation:none !important}}
 </style>
+<link rel="stylesheet" href="mobile.css">
 <style>html{scroll-behavior:smooth}body{margin:0}</style>
 </head>
 <body>
@@ -87,6 +88,27 @@ a{color:#32404F}a:hover{color:#2F5BD3}
   }
 })();
 
+(function () {
+  // Mobil: skaler headere og brukerflyter ned så de får plass, uten å endre utseendet
+  var items = [];
+  document.querySelectorAll('main [style*="width: 1040px"], main [role="img"][style*="width: 680px"]').forEach(function (el) {
+    items.push({ el: el, w: el.style.width.indexOf('1040') === 0 ? 1040 : 680 });
+  });
+  if (!items.length) return;
+  var mq = window.matchMedia('(max-width: 820px)');
+  var fit = function () {
+    items.forEach(function (it) {
+      var el = it.el;
+      if (!mq.matches) { el.classList.remove('fit'); el.style.zoom = ''; return; }
+      el.classList.add('fit'); el.style.zoom = '';
+      var avail = Math.min(el.parentElement.clientWidth || 9999, document.documentElement.clientWidth - 40);
+      el.style.zoom = Math.min(1, avail / it.w);
+    });
+  };
+  if (mq.addEventListener) mq.addEventListener('change', fit); else mq.addListener(fit);
+  window.addEventListener('resize', fit);
+  fit();
+})();
 </script>
 </body>
 </html>
