@@ -100,13 +100,30 @@ a{color:#32404F}a:hover{color:#2F5BD3}
   document.querySelectorAll('main [style*="width: 1040px"], main [role="img"][style*="width: 680px"]').forEach(function (el) {
     items.push({ el: el, w: el.style.width.indexOf('1040') === 0 ? 1040 : 680 });
   });
+  // Illustrasjoner som er for brede for telefonen tegnes i full bredde (680) og skaleres ned
+  document.querySelectorAll('main [role="img"]').forEach(function (el) {
+    if (items.some(function (it) { return it.el === el || it.el.contains(el) || el.contains(it.el); })) return;
+    if (el.classList.contains('oa-anim') || el.closest('a')) return;
+    items.push({ el: el, w: 680, auto: true });
+  });
   if (!items.length) return;
+  var tooWide = function (root) {
+    if (root.scrollWidth > root.clientWidth + 2) return true;
+    var all = root.querySelectorAll('*');
+    for (var i = 0; i < all.length; i++) {
+      var c = all[i], p = c.parentElement;
+      if (c.tagName === 'svg' || c.closest('svg')) continue;
+      if (c.getBoundingClientRect().width > p.getBoundingClientRect().width + 2 && getComputedStyle(c).position !== 'absolute') return true;
+    }
+    return false;
+  };
   var mq = window.matchMedia('(max-width: 820px)');
   var fit = function () {
     items.forEach(function (it) {
       var el = it.el;
-      if (!mq.matches) { el.classList.remove('fit'); el.style.zoom = ''; return; }
-      el.classList.add('fit'); el.style.zoom = '';
+      if (!mq.matches) { el.classList.remove('fit'); el.style.zoom = ''; if (it.auto) el.style.width = ''; return; }
+      el.style.zoom = ''; if (it.auto) { el.style.width = ''; if (!tooWide(el)) { el.classList.remove('fit'); return; } el.style.width = it.w + 'px'; }
+      el.classList.add('fit');
       var avail = Math.min(el.parentElement.clientWidth || 9999, document.documentElement.clientWidth - 40);
       el.style.zoom = Math.min(1, avail / it.w);
     });
